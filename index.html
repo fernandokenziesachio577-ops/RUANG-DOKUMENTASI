@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf1e8">
+  <title>Ruang Dokumentasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#f4f5ef;--paper:#fffefa;--ink:#25352d;--muted:#7b877e;--green:#526d5b;--green2:#e6ede4;--line:#e6e9e1;--gold:#c39b5b;--danger:#a94e45;--shadow:0 12px 35px rgba(37,53,45,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+    .shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:#e9eee6;padding:30px 20px;display:flex;flex-direction:column;border-right:1px solid #dfe6dc}.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 35px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}.brand strong{display:block;font-family:"Playfair Display",serif;font-size:18px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.nav-label{font-size:10px;color:#89948a;letter-spacing:1.5px;font-weight:700;padding:0 11px 10px}.nav-item{border:0;background:transparent;color:#617067;padding:12px 13px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:12px;width:100%;font-size:13px;margin:2px 0}.nav-item.active,.nav-item:hover{background:#dce6db;color:#314a3b}.side-bottom{margin-top:auto;padding:15px 10px;color:#839087;font-size:11px;line-height:1.7}.main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:15px}.eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.topline h1{font:700 clamp(27px,3vw,38px) "Playfair Display",serif;margin:7px 0 5px}.sub{color:var(--muted);font-size:13px}.user-area{display:flex;align-items:center;gap:12px}.avatar{width:37px;height:37px;border-radius:50%;background:#dce6db;color:#42604b;display:grid;place-items:center;font-weight:700}.user-email{font-size:12px;color:#68756c;max-width:180px;overflow:hidden;text-overflow:ellipsis}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:12px;transition:.2s}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#3e5948;transform:translateY(-1px)}.btn-light{background:var(--green2);color:var(--green)}.btn-ghost{background:transparent;color:var(--muted);padding:8px}.btn-danger{background:#f8e9e6;color:var(--danger)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:28px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:19px 20px;box-shadow:0 4px 18px rgba(37,53,45,.025)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 27px "Playfair Display",serif;margin-top:8px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 16px}.section-head h2{font:700 21px "Playfair Display",serif;margin:0}.tools{display:flex;gap:9px;align-items:center}.search{width:min(250px,42vw);border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 13px;font-size:12px;outline:none}.search:focus,.field input:focus,.field textarea:focus{border-color:#8ca391;box-shadow:0 0 0 3px #e6ede4}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.event-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 20px rgba(37,53,45,.035);transition:.2s}.event-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.poster{height:165px;background:#e9eee6;display:grid;place-items:center;overflow:hidden;color:#9aa79b;font-size:12px}.poster img{width:100%;height:100%;object-fit:cover}.card-body{padding:16px}.date{font-size:10px;letter-spacing:1px;color:#8b988d;text-transform:uppercase}.card-body h3{font:700 18px "Playfair Display",serif;margin:7px 0 13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.links{display:flex;gap:7px;flex-wrap:wrap}.chip{border:0;background:#eef2eb;color:#506a57;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700;text-decoration:none}.chip:hover{background:#dfe9dd}.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:11px}.card-foot span{font-size:10px;color:#98a198}.empty{grid-column:1/-1;text-align:center;padding:65px 20px;background:var(--paper);border:1px dashed #d5ded3;border-radius:16px;color:var(--muted)}.empty .symbol{font-size:34px;margin-bottom:10px}.empty strong{display:block;color:var(--ink);font:700 19px "Playfair Display",serif;margin-bottom:6px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#e4ece1,transparent 40%),var(--bg)}.login-card{width:min(420px,100%);background:var(--paper);padding:35px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.login-card .brand{padding:0 0 25px}.login-card h1{font:700 27px "Playfair Display",serif;margin:0 0 7px}.login-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 23px}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:11px;font-weight:700;color:#657269}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 12px;font-size:12px;outline:none}.field textarea{min-height:100px;resize:vertical;line-height:1.5}.field input[type=file]{padding:9px}.hint{font-size:10px;color:#89948a;line-height:1.5}.modal-backdrop{position:fixed;inset:0;background:rgba(26,39,31,.45);display:none;place-items:center;padding:18px;z-index:5}.modal-backdrop.show{display:grid}.modal{background:var(--paper);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 25px 70px rgba(0,0,0,.18)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{font:700 22px "Playfair Display",serif;margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.notice{font-size:11px;color:var(--muted);margin-top:13px;min-height:16px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#2f4938;color:#fff;padding:11px 17px;border-radius:10px;font-size:12px;z-index:10;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+    @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.shell{grid-template-columns:1fr}.sidebar{padding:13px 15px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:34px;height:34px}.brand strong{font-size:15px}.nav-label,.nav-item,.side-bottom{display:none}.main{padding:25px 17px}.topline{align-items:flex-start}.user-area{gap:7px}.user-email{display:none}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:23px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{flex:1;width:auto}.poster{height:190px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>Ruang Dokumentasi</strong><small>Archive your moments</small></div></div>
+      <h1>Selamat datang.</h1>
+      <p>Masuk untuk mengelola arsip kegiatan, poster, pesan publikasi, dan dokumentasi.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="nama@email.com" required></div>
+        <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">Masuk ke arsip ↗</button>
+      </form>
+      <div id="loginNotice" class="notice"></div>
+    </div>
+  </div>
+
+  <div id="appView" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>Ruang Dokumentasi</strong><small>Personal archive</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" type="button">▦ <span>Semua Dokumentasi</span></button>
+      <div class="side-bottom">Simpan momen, rapikan cerita.<br>Ruang Dokumentasi · 2026</div>
+    </aside>
+    <main class="main">
+      <header class="topline">
+        <div><div class="eyebrow">YOUR EVENT LIBRARY</div><h1>Semua cerita, tersimpan.</h1><div class="sub">Satu ruang untuk setiap momen yang layak diingat.</div></div>
+        <div class="user-area"><div class="avatar">R</div><div id="userEmail" class="user-email"></div><button id="logoutBtn" class="btn btn-light" type="button">Keluar</button></div>
+      </header>
+      <section class="stats">
+        <div class="stat"><small>Total kegiatan</small><strong id="totalCount">0</strong></div>
+        <div class="stat"><small>Tahun ini</small><strong id="yearCount">0</strong></div>
+        <div class="stat"><small>Arsip terbaru</small><strong id="latestDate">—</strong></div>
+      </section>
+      <section>
+        <div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2>Arsip kegiatan</h2></div><div class="tools"><input id="searchInput" class="search" type="search" placeholder="Cari nama kegiatan..."><button id="addBtn" class="btn btn-primary" type="button">＋ Tambah Arsip</button></div></div>
+        <div id="eventGrid" class="grid"><div class="empty">Memuat arsip...</div></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Tambah dokumentasi</h2><button id="closeModal" class="btn btn-ghost" type="button" aria-label="Tutup">✕</button></div>
+      <form id="eventForm">
+        <div class="form-grid">
+          <div class="field full"><label for="eventName">NAMA KEGIATAN *</label><input id="eventName" required maxlength="120" placeholder="Contoh: Sport Day 2026"></div>
+          <div class="field"><label for="eventDate">TANGGAL KEGIATAN *</label><input id="eventDate" type="date" required></div>
+          <div class="field"><label for="posterFile">POSTER KEGIATAN</label><input id="posterFile" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">PNG, JPG, atau WEBP. Maksimal 3 MB.</span></div>
+          <div class="field full"><label for="recapUrl">LINK KILAS BALIK / RECAP</label><input id="recapUrl" type="url" placeholder="https://..."></div>
+          <div class="field full"><label for="driveUrl">LINK GOOGLE DRIVE DOKUMENTASI</label><input id="driveUrl" type="url" placeholder="https://drive.google.com/..."></div>
+          <div class="field full"><label for="blastMessage">PESAN WHATSAPP BLAST</label><textarea id="blastMessage" placeholder="Tempel pesan publikasi di sini..."></textarea></div>
+        </div>
+        <div class="form-actions"><button id="cancelModal" class="btn btn-light" type="button">Batal</button><button id="saveBtn" class="btn btn-primary" type="submit">Simpan arsip</button></div>
+        <div id="formNotice" class="notice"></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://dscyendwifwhgyemikqn.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hxbPHc4MxW31V3f8RsWdDw_Go7RLXNk";
+  const BUCKET = "event-posters";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  let currentUser = null;
+  let events = [];
+  let editingId = null;
+  let editingPosterPath = null;
+
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = value => { try { const u = new URL(value); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
+  const dateLabel = value => value ? new Date(value + "T00:00:00").toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"}) : "Tanggal belum tersedia";
+  const toast = message => { $("toast").textContent = message; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"),2600); };
+  const showLogin = () => { $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden"); };
+  const showApp = user => { $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("userEmail").textContent = user.email || "Akun"; $("avatar"); };
+  const setNotice = (id,message) => { $(id).textContent = message || ""; };
+
+  async function refreshSession() {
+    const {data:{session}} = await db.auth.getSession();
+    if (session?.user) { currentUser = session.user; showApp(currentUser); await loadEvents(); }
+    else { currentUser = null; showLogin(); }
+  }
+
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault(); setNotice("loginNotice","Sedang masuk...");
+    const {error} = await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if (error) { setNotice("loginNotice",error.message); return; }
+    setNotice("loginNotice",""); await refreshSession();
+  });
+  $("logoutBtn").addEventListener("click", async () => { await db.auth.signOut(); events=[]; showLogin(); });
+  db.auth.onAuthStateChange((_event,session) => {
+    if (!session) { currentUser=null; showLogin(); }
+  });
+
+  async function posterUrl(path) {
+    if (!path) return "";
+    const {data,error} = await db.storage.from(BUCKET).createSignedUrl(path,3600);
+    return error ? "" : data.signedUrl;
+  }
+
+  async function loadEvents() {
+    $("eventGrid").innerHTML = '<div class="empty">Memuat arsip...</div>';
+    const {data,error} = await db.from("events").select("*").order("event_date",{ascending:false});
+    if (error) { $("eventGrid").innerHTML = '<div class="empty"><strong>Arsip belum bisa dimuat</strong>'+escapeHTML(error.message)+'</div>'; return; }
+    events = data || [];
+    renderEvents();
+  }
+
+  async function renderEvents() {
+    const thisYear = new Date().getFullYear();
+    $("totalCount").textContent = events.length;
+    $("yearCount").textContent = events.filter(e => e.event_date?.startsWith(String(thisYear))).length;
+    $("latestDate").textContent = events[0]?.event_date ? new Date(events[0].event_date+"T00:00:00").toLocaleDateString("id-ID",{day:"2-digit",month:"short"}) : "—";
+    const query = $("searchInput").value.trim().toLowerCase();
+    const shown = events.filter(e => (e.name || "").toLowerCase().includes(query));
+    if (!shown.length) {
+      $("eventGrid").innerHTML = '<div class="empty"><div class="symbol">✳</div><strong>'+(query?'Tidak ada hasil pencarian':'Belum ada dokumentasi')+'</strong><span>'+(query?'Coba kata kunci lain.':'Tambahkan kegiatan pertama lu untuk mulai membangun arsip.')+'</span></div>';
+      return;
+    }
+    const cards = await Promise.all(shown.map(async e => {
+      const image = await posterUrl(e.poster_path);
+      const recap = safeUrl(e.recap_url), drive = safeUrl(e.drive_url);
+      return `<article class="event-card">
+        <div class="poster">${image ? `<img src="${escapeHTML(image)}" alt="Poster ${escapeHTML(e.name)}">` : '<span>✳ &nbsp; Poster belum ditambahkan</span>'}</div>
+        <div class="card-body"><div class="date">${escapeHTML(dateLabel(e.event_date))}</div><h3 title="${escapeHTML(e.name)}">${escapeHTML(e.name)}</h3>
+          <div class="links">${recap ? `<a class="chip" href="${escapeHTML(recap)}" target="_blank" rel="noopener">↗ Kilas balik</a>` : ''}${drive ? `<a class="chip" href="${escapeHTML(drive)}" target="_blank" rel="noopener">↗ Google Drive</a>` : ''}${e.blast_message ? `<button class="chip copy-blast" data-id="${e.id}" type="button">▣ Salin pesan WA</button>` : ''}</div>
+          <div class="card-foot"><span>ARSIP KEGIATAN</span><div><button class="btn btn-ghost edit-event" data-id="${e.id}" type="button">Edit</button><button class="btn btn-ghost delete-event" data-id="${e.id}" type="button" style="color:var(--danger)">Hapus</button></div></div>
+        </div></article>`;
+    }));
+    $("eventGrid").innerHTML = cards.join("");
+    document.querySelectorAll(".copy-blast").forEach(btn => btn.addEventListener("click", async () => {
+      const item = events.find(e => e.id === btn.dataset.id);
+      try { await navigator.clipboard.writeText(item?.blast_message || ""); toast("Pesan WhatsApp berhasil disalin."); }
+      catch { toast("Clipboard tidak tersedia di browser ini."); }
+    }));
+    document.querySelectorAll(".edit-event").forEach(btn => btn.addEventListener("click", () => openModal(events.find(e => e.id === btn.dataset.id))));
+    document.querySelectorAll(".delete-event").forEach(btn => btn.addEventListener("click", () => deleteEvent(btn.dataset.id)));
+  }
+
+  function openModal(item=null) {
+    editingId = item?.id || null; editingPosterPath = item?.poster_path || null;
+    $("modalTitle").textContent = item ? "Edit dokumentasi" : "Tambah dokumentasi";
+    $("eventName").value = item?.name || "";
+    $("eventDate").value = item?.event_date || new Date().toISOString().slice(0,10);
+    $("recapUrl").value = item?.recap_url || "";
+    $("driveUrl").value = item?.drive_url || "";
+    $("blastMessage").value = item?.blast_message || "";
+    $("posterFile").value = ""; setNotice("formNotice","");
+    $("modalBackdrop").classList.add("show");
+  }
+  function closeModal() { $("modalBackdrop").classList.remove("show"); $("eventForm").reset(); editingId=null; editingPosterPath=null; }
+  $("addBtn").addEventListener("click",()=>openModal());
+  $("closeModal").addEventListener("click",closeModal);
+  $("cancelModal").addEventListener("click",closeModal);
+  $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
+  $("searchInput").addEventListener("input",renderEvents);
+
+  async function deleteEvent(id) {
+    const item = events.find(e=>e.id===id);
+    if (!item || !confirm('Hapus arsip "'+item.name+'"? Tindakan ini tidak bisa dibatalkan.')) return;
+    const {error} = await db.from("events").delete().eq("id",id);
+    if (error) { toast("Gagal menghapus: "+error.message); return; }
+    if (item.poster_path) await db.storage.from(BUCKET).remove([item.poster_path]);
+    toast("Arsip berhasil dihapus."); await loadEvents();
+  }
+
+  $("eventForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("eventName").value.trim();
+    const event_date = $("eventDate").value;
+    const recap_url = $("recapUrl").value.trim();
+    const drive_url = $("driveUrl").value.trim();
+    const blast_message = $("blastMessage").value;
+    if (!name || !event_date) { setNotice("formNotice","Nama dan tanggal kegiatan wajib diisi."); return; }
+    if ((recap_url && !safeUrl(recap_url)) || (drive_url && !safeUrl(drive_url))) { setNotice("formNotice","Pastikan link menggunakan alamat http atau https yang valid."); return; }
+    const file = $("posterFile").files[0];
+    if (file && (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 3*1024*1024)) { setNotice("formNotice","Poster harus JPG, PNG, atau WEBP dan maksimal 3 MB."); return; }
+    $("saveBtn").disabled=true; $("saveBtn").textContent="Menyimpan..."; setNotice("formNotice","Sedang menyimpan data...");
+    let poster_path = editingPosterPath;
+    let newPath = null;
+    try {
+      if (file) {
+        const eventId = editingId || crypto.randomUUID();
+        const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+        newPath = currentUser.id+"/"+eventId+"_"+Date.now()+"."+extension;
+        const {error:uploadError} = await db.storage.from(BUCKET).upload(newPath,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+        if (uploadError) throw uploadError;
+        poster_path = newPath;
+      }
+      const payload = {user_id:currentUser.id,name,event_date,poster_path,recap_url:recap_url||null,blast_message:blast_message||null,drive_url:drive_url||null};
+      let result;
+      if (editingId) result = await db.from("events").update(payload).eq("id",editingId).select().single();
+      else result = await db.from("events").insert(payload).select().single();
+      if (result.error) throw result.error;
+      if (file && editingPosterPath && editingPosterPath!==newPath) await db.storage.from(BUCKET).remove([editingPosterPath]);
+      closeModal(); toast(editingId ? "Arsip diperbarui." : "Arsip berhasil ditambahkan."); await loadEvents();
+    } catch(err) {
+      if (newPath) await db.storage.from(BUCKET).remove([newPath]);
+      setNotice("formNotice",err.message || "Terjadi kesalahan saat menyimpan.");
+    } finally { $("saveBtn").disabled=false; $("saveBtn").textContent="Simpan arsip"; }
+  });
+
+  refreshSession();
+})();
+</script>
+</body>
+</html>
