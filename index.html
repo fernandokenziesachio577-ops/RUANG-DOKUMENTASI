@@ -79,6 +79,8 @@
   const SUPABASE_URL = "https://dscyendwifwhgyemikqn.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hxbPHc4MxW31V3f8RsWdDw_Go7RLXNk";
   const BUCKET = "event-posters";
+  const ADMIN_EMAIL = "fernandokenziesachio577@gmail.com";
+  const isAdmin = () => (currentUser?.email || "").toLowerCase() === ADMIN_EMAIL;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = id => document.getElementById(id);
   let currentUser = null;
@@ -91,7 +93,7 @@
   const dateLabel = value => value ? new Date(value + "T00:00:00").toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"}) : "Tanggal belum tersedia";
   const toast = message => { $("toast").textContent = message; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"),2600); };
   const showLogin = () => { $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden"); };
-  const showApp = user => { $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("userEmail").textContent = user.email || "Akun"; $("avatar"); };
+  const showApp = user => { $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("userEmail").textContent = user.email || "Akun"; $("addBtn").classList.toggle("hidden", !isAdmin()); $("avatar").textContent = isAdmin() ? "A" : "R"; };
   const setNotice = (id,message) => { $(id).textContent = message || ""; };
 
   async function refreshSession() {
@@ -143,7 +145,7 @@
         <div class="poster">${image ? `<img src="${escapeHTML(image)}" alt="Poster ${escapeHTML(e.name)}">` : '<span>✳ &nbsp; Poster belum ditambahkan</span>'}</div>
         <div class="card-body"><div class="date">${escapeHTML(dateLabel(e.event_date))}</div><h3 title="${escapeHTML(e.name)}">${escapeHTML(e.name)}</h3>
           <div class="links">${recap ? `<a class="chip" href="${escapeHTML(recap)}" target="_blank" rel="noopener">↗ Kilas balik</a>` : ''}${drive ? `<a class="chip" href="${escapeHTML(drive)}" target="_blank" rel="noopener">↗ Google Drive</a>` : ''}${e.blast_message ? `<button class="chip copy-blast" data-id="${e.id}" type="button">▣ Salin pesan WA</button>` : ''}</div>
-          <div class="card-foot"><span>ARSIP KEGIATAN</span><div><button class="btn btn-ghost edit-event" data-id="${e.id}" type="button">Edit</button><button class="btn btn-ghost delete-event" data-id="${e.id}" type="button" style="color:var(--danger)">Hapus</button></div></div>
+          <div class="card-foot"><span>ARSIP KEGIATAN</span><div>${isAdmin() ? `<button class="btn btn-ghost edit-event" data-id="${e.id}" type="button">Edit</button><button class="btn btn-ghost delete-event" data-id="${e.id}" type="button" style="color:var(--danger)">Hapus</button>` : `<span>MODE LIHAT</span>`}</div></div>
         </div></article>`;
     }));
     $("eventGrid").innerHTML = cards.join("");
@@ -152,8 +154,10 @@
       try { await navigator.clipboard.writeText(item?.blast_message || ""); toast("Pesan WhatsApp berhasil disalin."); }
       catch { toast("Clipboard tidak tersedia di browser ini."); }
     }));
-    document.querySelectorAll(".edit-event").forEach(btn => btn.addEventListener("click", () => openModal(events.find(e => e.id === btn.dataset.id))));
-    document.querySelectorAll(".delete-event").forEach(btn => btn.addEventListener("click", () => deleteEvent(btn.dataset.id)));
+    if (isAdmin()) {
+      document.querySelectorAll(".edit-event").forEach(btn => btn.addEventListener("click", () => openModal(events.find(e => e.id === btn.dataset.id))));
+      document.querySelectorAll(".delete-event").forEach(btn => btn.addEventListener("click", () => deleteEvent(btn.dataset.id)));
+    }
   }
 
   function openModal(item=null) {
@@ -168,13 +172,14 @@
     $("modalBackdrop").classList.add("show");
   }
   function closeModal() { $("modalBackdrop").classList.remove("show"); $("eventForm").reset(); editingId=null; editingPosterPath=null; }
-  $("addBtn").addEventListener("click",()=>openModal());
+  $("addBtn").addEventListener("click",()=>{ if (isAdmin()) openModal(); });
   $("closeModal").addEventListener("click",closeModal);
   $("cancelModal").addEventListener("click",closeModal);
   $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
   $("searchInput").addEventListener("input",renderEvents);
 
   async function deleteEvent(id) {
+    if (!isAdmin()) { toast("Akses admin diperlukan."); return; }
     const item = events.find(e=>e.id===id);
     if (!item || !confirm('Hapus arsip "'+item.name+'"? Tindakan ini tidak bisa dibatalkan.')) return;
     const {error} = await db.from("events").delete().eq("id",id);
@@ -185,6 +190,7 @@
 
   $("eventForm").addEventListener("submit", async e => {
     e.preventDefault();
+    if (!isAdmin()) { setNotice("formNotice","Hanya admin yang dapat mengelola arsip."); return; }
     const name = $("eventName").value.trim();
     const event_date = $("eventDate").value;
     const recap_url = $("recapUrl").value.trim();
